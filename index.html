@@ -1,111 +1,309 @@
+
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07152f">
-  <title>DERP CLIENT | Minecraft Modpack</title>
-  <meta name="description" content="DERP CLIENT, mavi temalı Minecraft modpack deneyimi.">
-  <style>
-    :root{--bg:#050b18;--panel:#0b1830;--blue:#39a8ff;--cyan:#79dcff;--muted:#9db2ce;--white:#edf7ff}
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
-    body{margin:0;background:radial-gradient(ellipse at 50% -10%,#123d73 0,transparent 48%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif}
-    a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
-    header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
-    .brand{font-weight:900;letter-spacing:2px;font-size:19px}.brand span{color:var(--blue)}
-    nav{display:flex;gap:26px;color:var(--muted);font-size:14px}nav a:hover{color:white}
-    .hero{min-height:650px;display:grid;place-items:center;text-align:center;padding:90px 0 80px;position:relative;overflow:hidden}
-    .orb{position:absolute;width:440px;height:440px;border-radius:50%;background:#168bff20;filter:blur(65px);z-index:-1}
-    .tag{display:inline-flex;align-items:center;gap:9px;border:1px solid #4bbaff55;background:#0b2c4d99;color:#9cddff;padding:8px 14px;border-radius:99px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
-    .dot{width:7px;height:7px;border-radius:50%;background:#48c5ff;box-shadow:0 0 12px #48c5ff}
-    h1{font-size:clamp(56px,10vw,104px);line-height:.95;letter-spacing:-5px;margin:28px 0 18px;font-weight:950}
-    h1 span{color:var(--blue);text-shadow:0 0 35px #168bff70}
-    .lead{max-width:620px;margin:0 auto;color:#b6c9df;font-size:17px;line-height:1.8}
-    .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-    .btn{padding:14px 23px;border-radius:12px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;gap:10px;transition:.2s;border:1px solid #ffffff20}
-    .btn:hover{transform:translateY(-3px)}.primary{background:linear-gradient(135deg,#168bff,#55caff);color:#031326;box-shadow:0 10px 35px #168bff35;border:0}.secondary{background:#ffffff08;color:#d8edff}
-    .meta{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:55px;color:var(--muted);font-size:12px;letter-spacing:1px}
-    .meta b{display:block;color:#eaf7ff;font-size:15px;margin-top:6px;letter-spacing:0}
-    section{padding:72px 0}.section-kicker{color:var(--blue);font-size:12px;letter-spacing:3px;font-weight:800;text-transform:uppercase}
-    h2{font-size:clamp(30px,5vw,45px);margin:12px 0 12px;letter-spacing:-1.5px}.sub{color:var(--muted);line-height:1.7;max-width:620px}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:32px}
-    .card{padding:25px;border-radius:18px;border:1px solid #8bcfff1c;background:linear-gradient(145deg,#102747aa,#081326cc);min-height:190px}
-    .ico{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#168bff20;color:#69caff;font-size:20px;margin-bottom:20px}
-    .card h3{margin:0 0 9px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.7}
-    .download{border:1px solid #4bbaff44;background:linear-gradient(120deg,#0d2c50,#0a1830 70%);border-radius:24px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:30px}
-    .download p{color:var(--muted);line-height:1.7;margin-bottom:0}.download .btn{white-space:nowrap}
-    footer{padding:28px 0;border-top:1px solid #ffffff12;color:#7890ad;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    @media(max-width:760px){nav{gap:13px;font-size:12px}.cards{grid-template-columns:1fr}.hero{min-height:590px}h1{letter-spacing:-3px}.download{display:block;padding:28px}.download .btn{margin-top:22px}}
-    @media(max-width:430px){nav a:nth-child(2){display:none}.wrap{width:min(100% - 28px,1100px)}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derp Client</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#142019;
+  color:#f0f5e9;
+  font-family:Nunito,sans-serif;
+}
+
+.wrap {
+  width:min(900px,90%);
+  margin:auto;
+}
+
+header {
+  padding:25px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:3px solid #09120d;
+}
+
+.brand {
+  color:#78dc4d;
+  font:13px 'Press Start 2P';
+}
+
+nav { display:flex; gap:22px; }
+nav a { color:#c5d0c4; text-decoration:none; }
+
+.hero {
+  min-height:490px;
+  display:grid;
+  grid-template-columns:1.3fr .8fr;
+  align-items:center;
+  gap:35px;
+  padding:60px 0;
+}
+
+h1 {
+  font:clamp(30px,5vw,48px)/1.4 'Press Start 2P';
+  text-shadow:4px 4px #080f0b;
+}
+
+.intro {
+  color:#c5d1c5;
+  font-size:18px;
+  line-height:1.8;
+}
+
+.buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+  margin-top:30px;
+}
+
+.btn {
+  display:inline-block;
+  padding:19px 17px;
+  border:4px solid #09120d;
+  box-shadow:4px 4px #080f0b;
+  font:9px 'Press Start 2P';
+  text-decoration:none;
+  text-align:center;
+  transition:.15s;
+}
+
+.btn:hover { transform:translateY(-3px); }
+
+.green { background:#78dc4d; color:#10200f; }
+.dark { background:#26392d; color:white; }
+
+.face {
+  width:240px;
+  height:240px;
+  background:#78dc4d;
+  border:8px solid #09120d;
+  position:relative;
+  transform:rotate(-5deg);
+  box-shadow:10px 12px #080f0b;
+  margin:auto;
+}
+
+.eye {
+  position:absolute;
+  top:55px;
+  left:30px;
+  width:72px;
+  height:78px;
+  background:white;
+  border:7px solid #09120d;
+}
+
+.eye:after {
+  content:"";
+  position:absolute;
+  right:6px;
+  bottom:5px;
+  width:20px;
+  height:25px;
+  background:#09120d;
+}
+
+.eye.right {
+  left:auto;
+  right:25px;
+  top:72px;
+  width:62px;
+  height:65px;
+}
+
+.mouth {
+  position:absolute;
+  left:55px;
+  bottom:48px;
+  width:125px;
+  height:33px;
+  background:#09120d;
+}
+
+.tongue {
+  position:absolute;
+  left:145px;
+  bottom:25px;
+  width:40px;
+  height:42px;
+  background:#f17d91;
+  border:6px solid #09120d;
+}
+
+.grass {
+  height:40px;
+  background:#795338;
+  border-top:15px solid #78dc4d;
+  box-shadow:0 -4px #4b9c30;
+}
+
+section.content { padding:65px 0; }
+
+h2 {
+  font:19px 'Press Start 2P';
+  line-height:1.8;
+  margin-bottom:30px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.card {
+  background:#1d3027;
+  border:4px solid #09120d;
+  padding:22px;
+  box-shadow:4px 4px #080f0b;
+}
+
+.card h3 {
+  font:10px 'Press Start 2P';
+  line-height:1.8;
+}
+
+.card p {
+  color:#b9c8b9;
+  line-height:1.7;
+}
+
+footer {
+  border-top:3px solid #09120d;
+  padding:25px 0;
+  color:#91a391;
+}
+
+@media(max-width:700px) {
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+  .buttons { justify-content:center; }
+  .cards { grid-template-columns:1fr; }
+  nav { gap:10px; font-size:12px; }
+  .brand { font-size:10px; }
+}
+</style>
 </head>
+
 <body>
-  <header class="wrap">
-    <a class="brand" href="#">DERP<span>CLIENT</span></a>
-    <nav><a href="#about">Hakkında</a><a href="#features">Özellikler</a><a href="#download">İndir</a></nav>
-  </header>
 
-  <main>
-    <section class="hero wrap">
-      <div class="orb"></div>
-      <div>
-        <div class="tag"><span class="dot"></span> MINECRAFT MODPACK</div>
-        <h1>DERP <span>CLIENT</span></h1>
-        <p class="lead">Minecraft deneyimine yeni bir dokunuş. Mavi atmosfer, seçilmiş modlar ve yepyeni bir macera. Kendi tarzında oyna.</p>
-        <div class="actions">
-          <a class="btn primary" id="heroDownload" href="#download">↓ &nbsp; MODPACK'İ İNDİR</a>
-          <a class="btn secondary" href="#about">DAHA FAZLASI ↘</a>
-        </div>
-        <div class="meta">
-          <div>OYUN SÜRÜMÜ<b id="gameVersion">SÜRÜM EKLENECEK</b></div>
-          <div>MOD LOADER<b id="loader">LOADER EKLENECEK</b></div>
-          <div>MODPACK SÜRÜMÜ<b id="packVersion">v1.0</b></div>
-        </div>
-      </div>
-    </section>
+<header class="wrap">
+  <a class="brand">DERP CLIENT</a>
+  <nav>
+    <a href="#mods">Mods</a>
+    <a href="#installation">Installation</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
 
-    <section class="wrap" id="about">
-      <div class="section-kicker">01 / PROJE</div>
-      <h2>Bu sadece başlangıç.</h2>
-      <p class="sub">DERP CLIENT, Minecraft için hazırlanmış özel bir modpack projesi. Mod listesini, ekran görüntülerini ve güncelleme notlarını buraya ekleyerek sayfayı kendi projenin merkezine dönüştürebilirsin.</p>
-    </section>
+<main>
 
-    <section class="wrap" id="features">
-      <div class="section-kicker">02 / ÖNE ÇIKANLAR</div>
-      <h2>Derp deneyimi.</h2>
-      <div class="cards">
-        <article class="card"><div class="ico">✦</div><h3>Özenle seçilmiş modlar</h3><p>Modpack içeriğini ve öne çıkan modları burada tanıt.</p></article>
-        <article class="card"><div class="ico">◈</div><h3>Mavi atmosfer</h3><p>DERP CLIENT'in kendine ait renklerini ve görsel kimliğini yansıtan sade bir tasarım.</p></article>
-        <article class="card"><div class="ico">↻</div><h3>Güncel sürümler</h3><p>Yeni sürümler çıktıkça indirme bağlantısını ve sürüm bilgisini güncelle.</p></article>
-      </div>
-    </section>
+<section class="hero wrap">
 
-    <section class="wrap" id="download">
-      <div class="download">
-        <div><div class="section-kicker">03 / HAZIR MISIN?</div><h2>Macera seni bekliyor.</h2><p>Modpack dosyasını indir ve kurulum adımlarını takip et. İndirme bağlantısı henüz eklenmediğinde buton sana bunu bildirir.</p></div>
-        <a class="btn primary" id="downloadButton" href="#">↓ &nbsp; İNDİR</a>
-      </div>
-    </section>
-  </main>
-  <footer class="wrap"><span>© <span id="year"></span> DERP CLIENT. Tüm hakları saklıdır.</span><span>Bağımsız bir Minecraft modpack projesi.</span></footer>
+<div>
+  <h1>Derp Client</h1>
 
-  <script>
-    // YALNIZCA BU ALANI DÜZENLE:
-    const PACK = {
-      downloadUrl: "https://modrinth.com/project/STEWawHo", // Modrinth sürüm sayfanı veya doğrudan .mrpack bağlantını buraya yapıştır.
-      gameVersion: "26.4.1",
-      loader: "Fabric",
-      packVersion: "v1.0"
-    };
-    document.getElementById("gameVersion").textContent = PACK.gameVersion;
-    document.getElementById("loader").textContent = PACK.loader;
-    document.getElementById("packVersion").textContent = PACK.packVersion;
-    document.getElementById("year").textContent = new Date().getFullYear();
-    ["downloadButton","heroDownload"].forEach(id => {
-      const el = document.getElementById(id);
-      if (PACK.downloadUrl) el.href = PACK.downloadUrl;
-      else el.addEventListener("click", e => { e.preventDefault(); alert("İndirme linki henüz eklenmedi. index.html içindeki PACK.downloadUrl alanına modpack bağlantını yapıştır."); });
-    });
-  </script>
+  <p class="intro">
+    A Minecraft modpack for people who don't take gaming seriously.
+    <br>
+    Download. Install. Derp.
+  </p>
+
+  <div class="buttons">
+    <a class="btn green"
+       href="https://modrinth.com/modpack/derpclient"
+       target="_blank">
+       MODRINTH'TEN INDIR
+    </a>
+
+    <a class="btn dark"
+       href="DIRECT_DOWNLOAD_LINK"
+       download>
+       DIREKT INDIR
+    </a>
+  </div>
+</div>
+
+<div class="face">
+  <div class="eye"></div>
+  <div class="eye right"></div>
+  <div class="mouth"></div>
+  <div class="tongue"></div>
+</div>
+
+</section>
+
+<div class="grass"></div>
+
+<section class="content wrap" id="mods">
+  <h2>What's inside?</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>One Client Kullanarak Hazırlanmıştır.</h3>
+      <p></p>
+    </div>
+
+    <div class="card">
+      <h3></h3>
+      <p>.</p>
+    </div>
+
+    <div class="card">
+      <h3></h3>
+      <p>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="content wrap" id="installation">
+  <h2>Installation</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>01. Download</h3>
+      <p>Download Derp Client.</p>
+    </div>
+
+    <div class="card">
+      <h3>02. Import</h3>
+      <p>Import the modpack into your launcher.</p>
+    </div>
+
+    <div class="card">
+      <h3>03. Play</h3>
+      <p>Launch Minecraft and enjoy!</p>
+    </div>
+  </div>
+</section>
+
+<section class="content wrap" id="about">
+  <h2>About</h2>
+  <p class="intro">
+    Derp Client is a Minecraft modpack made for fun.
+    No seriousness required.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    © 2026 Derp Client. Not for serious players.
+  </div>
+</footer>
+
 </body>
 </html>
